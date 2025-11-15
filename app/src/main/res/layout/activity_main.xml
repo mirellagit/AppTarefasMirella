@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Fundo com gradiente -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:backgroundTint="#9B59B6"
+        android:backgroundTintMode="multiply"/>
+
+    <!-- Marca d’água discreta -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="APP DE TAREFAS"
+        android:textSize="80sp"
+        android:textColor="#FFFFFF"
+        android:alpha="0.03"
+        android:gravity="center"
+        android:rotation="-25"/>
+
+    <!-- Conteúdo central com bordas arredondadas -->
+    <LinearLayout
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="30dp"
+        android:layout_gravity="center"
+        android:background="#66000000"
+        android:clipToPadding="false"
+        android:clipChildren="false"
+        android:layout_margin="20dp">
+
+        <!-- Título luxuoso -->
+        <TextView
+            android:id="@+id/welcomeTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bem-vindo ao App de Tarefas"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:shadowColor="#66000000"
+            android:shadowDx="3"
+            android:shadowDy="3"
+            android:shadowRadius="8"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Subtítulo elegante -->
+        <TextView
+            android:id="@+id/welcomeSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Organize suas tarefas de forma prática e elegante"
+            android:textSize="16sp"
+            android:textColor="#FFEB3B"
+            android:gravity="center"
+            android:layout_marginBottom="30dp"
+            android:letterSpacing="0.02"/>
+
+        <!-- Botão Começar luxuoso -->
+        <Button
+            android:id="@+id/startButton"
+            android:layout_width="200dp"
+            android:layout_height="60dp"
+            android:text="Começar"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/rounded_button"
+            android:elevation="10dp"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- Indicação com seta para próxima página -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Toque na seta para continuar"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginBottom="5dp"/>
+
+            <Button
+                android:id="@+id/arrowButton"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:text="↓"
+                android:textSize="36sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/rounded_arrow"
+                android:elevation="8dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Inline drawable para botões sem criar XMLs separados -->
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@android:color/transparent"
+        android:tag="inline_drawables_placeholder"/>
+</FrameLayout>

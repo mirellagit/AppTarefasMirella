@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "251428775702",
+    "project_id": "apptarefas-c0e2e",
+    "storage_bucket": "apptarefas-c0e2e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:251428775702:android:f5be84a80db4c62a425237",
+        "android_client_info": {
+          "package_name": "com.example.apptarefas"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCG_1EBYpCzPEHqXjVZeGFl-66zbiu9-Vo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

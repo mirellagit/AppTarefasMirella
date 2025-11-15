@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp">
+
+        <!-- Título da Tela -->
+        <TextView
+            android:id="@+id/cadastroTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CADASTRE SUA TAREFA"
+            android:textColor="#9B59B6"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="50dp"
+            android:shadowColor="#55000000"
+            android:shadowDx="3"
+            android:shadowDy="3"
+            android:shadowRadius="8"/>
+
+        <!-- Container dos campos e botão -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="32dp"
+            android:background="#FFFFFF"
+            android:elevation="12dp"
+            android:clipToPadding="false"
+            android:layout_margin="10dp"
+            android:clipToOutline="true">
+
+            <!-- Campo Título -->
+            <EditText
+                android:id="@+id/tituloEditText"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:hint="Título"
+                android:inputType="text"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp"
+                android:background="@android:drawable/edit_text"
+                android:backgroundTint="#D8BFD8"
+                android:textColor="#000000"
+                android:textColorHint="#808080"
+                android:elevation="4dp"
+                android:clipToOutline="true"/>
+
+            <!-- Campo Descrição -->
+            <EditText
+                android:id="@+id/descricaoEditText"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:hint="Descrição"
+                android:inputType="text"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp"
+                android:background="@android:drawable/edit_text"
+                android:backgroundTint="#D8BFD8"
+                android:textColor="#000000"
+                android:textColorHint="#808080"
+                android:elevation="4dp"
+                android:clipToOutline="true"/>
+
+            <!-- Campo Data -->
+            <EditText
+                android:id="@+id/dataEditText"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:hint="Data"
+                android:inputType="date"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp"
+                android:background="@android:drawable/edit_text"
+                android:backgroundTint="#D8BFD8"
+                android:textColor="#000000"
+                android:textColorHint="#808080"
+                android:elevation="4dp"
+                android:clipToOutline="true"/>
+
+            <!-- Campo Prioridade -->
+            <EditText
+                android:id="@+id/prioridadeEditText"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:hint="Prioridade"
+                android:inputType="number"
+                android:padding="16dp"
+                android:layout_marginBottom="35dp"
+                android:background="@android:drawable/edit_text"
+                android:backgroundTint="#D8BFD8"
+                android:textColor="#000000"
+                android:textColorHint="#808080"
+                android:elevation="4dp"
+                android:clipToOutline="true"/>
+
+            <!-- Botão Salvar com gradiente amarelo moderno -->
+            <Button
+                android:id="@+id/salvarButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Salvar Tarefa"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#F1C40F"
+                android:clipToOutline="true"
+                android:elevation="6dp"
+                android:translationZ="4dp"
+                android:stateListAnimator="@null"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
