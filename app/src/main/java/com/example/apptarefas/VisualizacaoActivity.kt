@@ -2,7 +2,6 @@ package com.example.apptarefas
 
 import android.os.Bundle
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -16,32 +15,29 @@ class VisualizacaoActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_visualizacao) // XML que você corrigiu
 
-        // Cria um ScrollView
-        val scrollView = ScrollView(this)
-        val linearLayout = LinearLayout(this)
-        linearLayout.orientation = LinearLayout.VERTICAL
-        scrollView.addView(linearLayout)
-
-        setContentView(scrollView)
+        val container = findViewById<LinearLayout>(R.id.containerTarefas)
 
         val userId = auth.currentUser?.uid
-        if(userId != null){
+        if (userId != null) {
             db.collection("usuarios").document(userId)
                 .collection("tarefas")
                 .get()
                 .addOnSuccessListener { documents ->
-                    if(documents.isEmpty){
+                    if (documents.isEmpty) {
                         val tv = TextView(this)
                         tv.text = "Nenhuma tarefa cadastrada."
-                        linearLayout.addView(tv)
+                        tv.textSize = 18f
+                        container.addView(tv)
                     } else {
-                        for(doc in documents){
-                            val tv = TextView(this)
+                        for (doc in documents) {
                             val titulo = doc.getString("titulo") ?: ""
                             val descricao = doc.getString("descricao") ?: ""
                             val data = doc.getString("data") ?: ""
                             val prioridade = doc.getString("prioridade") ?: ""
+
+                            val tv = TextView(this)
                             tv.text = """
                                 --- Tarefa ---
                                 Título: $titulo
@@ -52,12 +48,17 @@ class VisualizacaoActivity : AppCompatActivity() {
                             """.trimIndent()
                             tv.textSize = 18f
                             tv.setPadding(20, 20, 20, 20)
-                            linearLayout.addView(tv)
+
+                            container.addView(tv)
                         }
                     }
                 }
                 .addOnFailureListener {
-                    Toast.makeText(this, "Erro ao carregar tarefas: ${it.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this,
+                        "Erro ao carregar tarefas: ${it.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
         } else {
             Toast.makeText(this, "Usuário não logado", Toast.LENGTH_LONG).show()

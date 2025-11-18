@@ -8,20 +8,14 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main) // Chama o layout de boas-vindas
+        setContentView(R.layout.activity_main)
 
-        // Botão Começar
         val startButton = findViewById<Button>(R.id.startButton)
-        startButton.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-        }
-
-        // Botão Seta ↓
         val arrowButton = findViewById<Button>(R.id.arrowButton)
-        arrowButton.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-        }
+
+        val goToLogin = Intent(this, LoginActivity::class.java)
+
+        startButton.setOnClickListener { startActivity(goToLogin) }
+        arrowButton.setOnClickListener { startActivity(goToLogin) }
     }
 }

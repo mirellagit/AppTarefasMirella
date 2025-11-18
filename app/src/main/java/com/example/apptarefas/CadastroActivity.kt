@@ -25,25 +25,37 @@ class CadastroActivity : AppCompatActivity() {
         val salvarButton = findViewById<Button>(R.id.salvarButton)
 
         salvarButton.setOnClickListener {
+
+            val titulo = tituloField.text.toString().trim()
+            val descricao = descricaoField.text.toString().trim()
+            val data = dataField.text.toString().trim()
+            val prioridade = prioridadeField.text.toString().trim()
+
+            if (titulo.isEmpty() || descricao.isEmpty() || data.isEmpty() || prioridade.isEmpty()) {
+                Toast.makeText(this, "Preencha todos os campos!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val tarefa = hashMapOf(
-                "titulo" to tituloField.text.toString(),
-                "descricao" to descricaoField.text.toString(),
-                "data" to dataField.text.toString(),
-                "prioridade" to prioridadeField.text.toString()
+                "titulo" to titulo,
+                "descricao" to descricao,
+                "data" to data,
+                "prioridade" to prioridade.toInt()
             )
 
             val userId = auth.currentUser?.uid
-            if(userId != null){
+
+            if (userId != null) {
                 db.collection("usuarios").document(userId)
                     .collection("tarefas")
                     .add(tarefa)
                     .addOnSuccessListener {
+
                         Toast.makeText(this, "Tarefa cadastrada!", Toast.LENGTH_SHORT).show()
-                        // opcional: limpar campos
-                        tituloField.text.clear()
-                        descricaoField.text.clear()
-                        dataField.text.clear()
-                        prioridadeField.text.clear()
+
+                        // Redirecionar para a Tela 3
+                        startActivity(Intent(this, VisualizacaoActivity::class.java))
+                        finish()
                     }
                     .addOnFailureListener {
                         Toast.makeText(this, "Erro ao salvar: ${it.message}", Toast.LENGTH_LONG).show()

@@ -4,13 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Fundo com gradiente -->
+    <!-- Fundo com gradiente simples -->
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@android:color/transparent"
         android:backgroundTint="#9B59B6"
-        android:backgroundTintMode="multiply"/>
+        android:backgroundTintMode="multiply"
+        android:background="@android:color/transparent"/>
 
     <!-- Marca d’água discreta -->
     <TextView
@@ -36,7 +36,7 @@
         android:clipChildren="false"
         android:layout_margin="20dp">
 
-        <!-- Título luxuoso -->
+        <!-- Título -->
         <TextView
             android:id="@+id/welcomeTitle"
             android:layout_width="wrap_content"
@@ -52,7 +52,7 @@
             android:shadowRadius="8"
             android:layout_marginBottom="20dp"/>
 
-        <!-- Subtítulo elegante -->
+        <!-- Subtítulo -->
         <TextView
             android:id="@+id/welcomeSubtitle"
             android:layout_width="wrap_content"
@@ -64,7 +64,7 @@
             android:layout_marginBottom="30dp"
             android:letterSpacing="0.02"/>
 
-        <!-- Botão Começar luxuoso -->
+        <!-- Botão Começar arredondado -->
         <Button
             android:id="@+id/startButton"
             android:layout_width="200dp"
@@ -72,9 +72,11 @@
             android:text="Começar"
             android:textSize="18sp"
             android:textColor="#FFFFFF"
-            android:background="@drawable/rounded_button"
+            android:backgroundTint="#9B59B6"
+            android:clipToOutline="true"
             android:elevation="10dp"
-            android:layout_marginBottom="20dp"/>
+            android:layout_marginBottom="20dp"
+            android:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Rounded"/>
 
         <!-- Indicação com seta para próxima página -->
         <LinearLayout
@@ -92,6 +94,7 @@
                 android:gravity="center"
                 android:layout_marginBottom="5dp"/>
 
+            <!-- Botão seta arredondado -->
             <Button
                 android:id="@+id/arrowButton"
                 android:layout_width="60dp"
@@ -99,15 +102,10 @@
                 android:text="↓"
                 android:textSize="36sp"
                 android:textColor="#FFFFFF"
-                android:background="@drawable/rounded_arrow"
-                android:elevation="8dp"/>
+                android:backgroundTint="#9B59B6"
+                android:clipToOutline="true"
+                android:elevation="8dp"
+                android:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"/>
         </LinearLayout>
     </LinearLayout>
-
-    <!-- Inline drawable para botões sem criar XMLs separados -->
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@android:color/transparent"
-        android:tag="inline_drawables_placeholder"/>
 </FrameLayout>
